@@ -45,6 +45,7 @@ final class SceneRunner implements Listener {
         final long maxTicks;long age=0;boolean struck=false;
         Scene(Player owner,String id,Location center){this.owner=owner;this.id=id;this.center=center;world=center.getWorld();maxTicks=Math.max(12,Math.min(90,p.getConfig().getInt("scenes.duration-seconds",30)))*20L;}
         void sound(String name,float pitch){float volume=(float)Math.max(0,Math.min(2,p.getConfig().getDouble("scenes.sound-volume",.8)));world.playSound(center,"z_mems:"+name,volume,pitch);}
+        void stellarSound(String name){float volume=(float)Math.max(0,Math.min(2,p.getConfig().getDouble("scenes.sound-volume",.8)));world.playSound(center,"shooting_star_demo:"+name,volume,1);}
         void effect(Entity entity,String kind){entity.setPersistent(false);entity.getPersistentDataContainer().set(p.kindKey,PersistentDataType.STRING,kind);entities.add(entity);}
         void actor(String name,double x,double y,double z,float size,double phase,boolean orbit){
             Location loc=center.clone().add(x,y,z);if(!world.isChunkLoaded(loc.getBlockX()>>4,loc.getBlockZ()>>4))return;
@@ -70,6 +71,12 @@ final class SceneRunner implements Listener {
             case "cow_rift"->{actor("cow_boss",0,4.5,0,9,0,false);sound("portal",.7f);}
             case "city_5g"->{stage();actor("white_cat",0,1,0,3,0,false);sound("party",1);}
             case "verity_sugar"->{for(int y=0;y<10;y++)block(Material.GREEN_CONCRETE,0,y-1,0,.65f,1,.65f);actor("orb_yellow",0,5,3,6,0,false);for(int i=0;i<8;i++)actor(i%2==0?"orb_yellow":"orb_rainbow",Math.cos(i*Math.PI/4)*5,0,Math.sin(i*Math.PI/4)*5,1,i*Math.PI/4,true);sound("party",1);}
+            case "stellar_railgun","stellar_gungnir","stellar_seven","stellar_tesseract","stellar_gravitia"->{
+                sign("§d§l"+Catalog.label(id),0,3,0);
+                String start=switch(id){case "stellar_railgun"->"star_arm";case "stellar_gungnir"->"gungnir_mark";case "stellar_seven"->"stars_mark";case "stellar_tesseract"->"tess_rw_01";default->"grav_mark";};stellarSound(start);
+                if(id.equals("stellar_tesseract")){for(int x=-3;x<=3;x+=6)for(int z=-3;z<=3;z+=6)block(Material.PURPLE_STAINED_GLASS,x,2,z,.35f,6,.35f);}
+                if(id.equals("stellar_gravitia")){actor("orb_black",0,7,0,5,0,false);}
+            }
             case "orbital"->{sign("§c§lОРБИТАЛЬНЫЙ УДАР",0,2,0);sound("warning",1);}
             case "bell_party"->{actor("orb_yellow",0,2,0,3,0,false);dancer(Pig.class,0);dancer(Chicken.class,1);dancer(Sheep.class,2);dancer(Cow.class,3);dancer(Villager.class,4);dancer(Zombie.class,5);sound("party",1);}
             case "apocalypse"->{actor("orb_black",0,5,0,6,0,false);sound("portal",.5f);}
@@ -90,6 +97,17 @@ final class SceneRunner implements Listener {
         void ring(double radius,double y,int count,double spin,boolean vertical){
             for(int i=0;i<count;i++){double a=i*Math.PI*2/count+spin;float h=(float)((a/(Math.PI*2)+age*.003)%1);Color c=Color.fromRGB(java.awt.Color.HSBtoRGB((h+1)%1,1,1)&0xffffff);Location at=center.clone().add(Math.cos(a)*radius,vertical?Math.sin(a)*radius+y:y,vertical?0:Math.sin(a)*radius);world.spawnParticle(Particle.DUST,at,1,0,0,0,0,new Particle.DustOptions(c,1.4f));}
         }
+        void stellarEffect(){
+            if(age%8!=0)return;
+            switch(id){
+                case "stellar_railgun"->{ring(5,-1,28,age*.025,false);if(age>=160)beam();}
+                case "stellar_gungnir"->{ring(5,-1,24,age*.015,false);if(age>=160&&age<220){double y=Math.max(0,35-(age-160)*.6);world.spawnParticle(Particle.FLAME,center.clone().add(0,y,0),10,.3,.5,.3,.01);}}
+                case "stellar_seven"->{ring(7,-1,28,age*.012,false);if(age>=160){int n=(int)((age-160)/12)%7;double a=n*Math.PI*2/7;Location at=center.clone().add(Math.cos(a)*6,Math.max(0,16-(age%12)*1.5),Math.sin(a)*6);world.spawnParticle(Particle.END_ROD,at,8,.3,.3,.3,.01);}}
+                case "stellar_tesseract"->{ring(5,4,24,age*.015,true);world.spawnParticle(Particle.REVERSE_PORTAL,center.clone().add(0,3,0),10,3,3,3,.05);}
+                case "stellar_gravitia"->{ring(7,5,32,age*.015,false);ring(5,5,24,-age*.02,true);world.spawnParticle(Particle.REVERSE_PORTAL,center.clone().add(0,5,0),10,5,3,5,.04);}
+                default->{}
+            }
+        }
         void beam(){for(int y=0;y<35;y+=2)world.spawnParticle(Particle.END_ROD,center.clone().add(0,y-1,0),3,.3,.3,.3,0);}
         boolean step(){
             age+=2;if(!owner.isOnline()||!owner.getWorld().equals(world)||age>maxTicks||!world.isChunkLoaded(center.getBlockX()>>4,center.getBlockZ()>>4))return false;
@@ -97,6 +115,7 @@ final class SceneRunner implements Listener {
                 Location pos=center.clone().add(off).add(0,Math.sin(age*.09+a.phase)*.18,0);Vector toward=owner.getLocation().toVector().subtract(pos.toVector()).setY(0);if(toward.lengthSquared()>.001)pos.setDirection(toward);pos.setPitch(0);pos.setYaw(pos.getYaw()+(float)(Math.sin(age*.045+a.phase)*12));a.display.teleport(pos);
                 if(age%8==0){var t=a.display.getTransformation();float swing=(float)(Math.sin(age*.12+a.phase)*(id.equals("pig_dance")&&(a.model.equals("pig_arm")||a.model.equals("pig_leg"))?.65:.07));t.getLeftRotation().set(new Quaternionf().rotateZ(swing));a.display.setInterpolationDelay(0);a.display.setTransformation(t);}}
             for(int i=0;i<dancers.size();i++){LivingEntity d=dancers.get(i);if(!d.isValid())continue;double a=i*Math.PI*2/Math.max(1,dancers.size())+age*.035;Location at=center.clone().add(Math.cos(a)*4,-1+Math.abs(Math.sin(age*.1+i))*.25,Math.sin(a)*4);at.setYaw((float)Math.toDegrees(-a));d.teleport(at);}
+            stellarEffect();
             if(age%8==0)switch(id){
                 case "cow_rift"->{ring(6,5,28,age*.015,true);if(age>70)beam();}
                 case "city_5g","bell_party","pig_dance","fruit_festival","verity_sugar"->ring(6,-.8,28,age*.025,false);
@@ -105,6 +124,12 @@ final class SceneRunner implements Listener {
                 case "orbital"->{ring(5,-1,28,age*.025,false);if(age>=180)beam();}
                 case "city_cranes"->world.spawnParticle(Particle.CLOUD,center.clone().add(0,3,0),3,2,1,1,.01);
                 default->{}
+            }
+            if(Catalog.STELLAR.contains(id)){
+                if(age==40)stellarSound(switch(id){case "stellar_railgun"->"star_countdown";case "stellar_gungnir"->"gungnir_countdown";case "stellar_seven"->"stars_countdown";case "stellar_tesseract"->"tess_rw_05";default->"grav_countdown";});
+                if(age==160)stellarSound(switch(id){case "stellar_railgun"->"star_fire";case "stellar_gungnir"->"gungnir_release";case "stellar_seven"->"stars_fire";case "stellar_tesseract"->"tess_rw_08";default->"grav_fire";});
+                if(age==220){stellarSound(switch(id){case "stellar_railgun"->"star_impact";case "stellar_gungnir"->"gungnir_boom";case "stellar_seven"->"stars_finale";case "stellar_tesseract"->"tess_rw_15";default->"grav_burst";});world.spawnParticle(Particle.EXPLOSION_EMITTER,center,1,0,0,0,0);}
+                if(age<=160&&age%20==0)owner.sendActionBar("§d"+Catalog.label(id)+" §f"+((160-age)/20));
             }
             if(id.equals("orbital")&&age<=200&&age%20==0){long remain=(200-age)/20;owner.sendActionBar("§cОрбитальный удар: §f"+remain);sound("warning",remain<3?1.4f:1);}
             if(id.equals("orbital")&&!struck&&age>=200){struck=true;sound("beam",1);world.spawnParticle(Particle.EXPLOSION_EMITTER,center,1,0,0,0,0);double damage=Math.max(0,Math.min(100,p.getConfig().getDouble("scenes.orbital-damage",0)));if(damage>0)for(LivingEntity target:world.getNearbyEntitiesByType(LivingEntity.class,center,5))if(!target.equals(owner)&&!entities.contains(target))target.damage(damage,owner);

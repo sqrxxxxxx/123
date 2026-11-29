@@ -2,7 +2,7 @@ name: Z_Mems Paper verification
 on:
   push:
     branches: ['feature/z-mems']
-    paths: ['z_mems/**','tools/build_zmems_pack.py','tools/zmems_*','.github/workflows/zmems-paper.yml']
+    paths: ['z_mems/**','tools/build_zmems_pack.py','tools/build_zmems_stellar_pack.py','tools/zmems_*','.github/workflows/zmems-paper.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -33,13 +33,14 @@ jobs:
           set -o pipefail
           python3 -m pip install pillow
           python3 tools/build_zmems_pack.py 2>&1 | tee z_mems/qa/pack-build.log
+          python3 tools/build_zmems_stellar_pack.py 2>&1 | tee z_mems/qa/stellar-pack-build.log
       - name: Disposable Paper gameplay and restart
         run: |
           set -o pipefail
           python3 tools/zmems_native_smoke.py 2>&1 | tee z_mems/qa/native-run.log
       - name: Prepare plugin
         if: success()
-        run: cp z_mems/target/Z_Mems-1.0.0.jar dist/Z_Mems-1.0.0.jar
+        run: cp z_mems/target/Z_Mems-1.1.0.jar dist/Z_Mems-1.1.0.jar
       - name: Preserve evidence
         if: always()
         run: |
@@ -48,7 +49,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f z_mems/qa/
-          if [ -f dist/Z_Mems-1.0.0.jar ]; then git add dist/Z_Mems-1.0.0.jar; fi
+          if [ -f dist/Z_Mems-1.1.0.jar ]; then git add dist/Z_Mems-1.1.0.jar; fi
           git diff --cached --quiet && exit 0
           git commit -m 'Record Z_Mems verification [skip ci]'
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

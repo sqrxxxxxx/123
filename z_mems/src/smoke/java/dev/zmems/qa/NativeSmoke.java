@@ -35,7 +35,7 @@ public final class NativeSmoke extends JavaPlugin {
     var ev=new PlayerInteractEvent(player,Action.RIGHT_CLICK_BLOCK,stack,floor,BlockFace.UP,EquipmentSlot.HAND);Bukkit.getPluginManager().callEvent(ev);
     check("orb_placed",ev.isCancelled()&&orbs().size()==1);check("existing_block_not_replaced",floor.getType()==before);
     var orb=orbs().get(0);check("orb_persistent",orb.isPersistent()&&world.getEntitiesByClass(ItemDisplay.class).stream().anyMatch(d->"orb_display".equals(d.getPersistentDataContainer().get(kind,PersistentDataType.STRING))&&d.isPersistent()));
-    player.getInventory().clear();player.performCommand("zmems menu");check("menu_opens",player.getOpenInventory().getTopInventory().getSize()==27);player.closeInventory();
+    player.getInventory().clear();player.performCommand("zmems menu");check("menu_opens",player.getOpenInventory().getTopInventory().getSize()==54);player.closeInventory();
     player.setOp(false);player.performCommand("zmems give @s orb_red 1");check("give_permission_enforced",findItem("orb_red")==null);player.setOp(true);
     scenes=Catalog.SCENES.stream().map(Catalog.Entry::id).toList();next();return;
   }
@@ -51,7 +51,11 @@ public final class NativeSmoke extends JavaPlugin {
     }
     if(stage==2&&age()>24){String id=scenes.get(index);check("scene_"+id,temporary()>0);check("world_preserved_"+id,floor.getType()!=Material.AIR);player.performCommand("zmems stop");next();return;}
     if(stage==3&&age()>3){check("cleanup_"+scenes.get(index),temporary()==0);index++;stage=1;return;}
-    if(stage==4){check("all_13_scenes",index==13);player.performCommand("zmems give @s orbital 1");ItemStack token=findItem("orbital");check("orbital_item_given",token!=null);player.getInventory().setItemInMainHand(token);
+    if(stage==4){check("all_18_scenes",index==18);
+       player.performCommand("zmems give @s stellar_remote 1");ItemStack remote=findItem("stellar_remote");check("stellar_remote_given",remote!=null);player.getInventory().setItemInMainHand(remote);
+       player.setSneaking(true);var cycle=new PlayerInteractEvent(player,Action.RIGHT_CLICK_AIR,remote,null,BlockFace.SELF,EquipmentSlot.HAND);Bukkit.getPluginManager().callEvent(cycle);check("stellar_remote_cycle",cycle.isCancelled()&&temporary()==0);
+       player.setSneaking(false);var fire=new PlayerInteractEvent(player,Action.RIGHT_CLICK_AIR,remote,null,BlockFace.SELF,EquipmentSlot.HAND);Bukkit.getPluginManager().callEvent(fire);check("stellar_remote_cast",fire.isCancelled()&&temporary()>0&&floor.getType()!=Material.AIR);player.performCommand("zmems stop");check("stellar_remote_cleanup",temporary()==0);
+       player.performCommand("zmems give @s orbital 1");ItemStack token=findItem("orbital");check("orbital_item_given",token!=null);player.getInventory().setItemInMainHand(token);
        var denied=new PlayerInteractEvent(player,Action.RIGHT_CLICK_AIR,token,null,BlockFace.SELF,EquipmentSlot.HAND);denied.setUseItemInHand(org.bukkit.event.Event.Result.DENY);Bukkit.getPluginManager().callEvent(denied);check("cancelled_item_respected",temporary()==0);
        var use=new PlayerInteractEvent(player,Action.RIGHT_CLICK_AIR,token,null,BlockFace.SELF,EquipmentSlot.HAND);Bukkit.getPluginManager().callEvent(use);check("scene_token_used",use.isCancelled()&&temporary()>0);next();return;}
     if(stage==5&&age()>220){check("orbital_countdown_and_impact",temporary()>0&&floor.getType()!=Material.AIR);player.performCommand("zmems stop");Files.writeString(Path.of("zmems-first.ok"),"ok");report("PASS","");return;}

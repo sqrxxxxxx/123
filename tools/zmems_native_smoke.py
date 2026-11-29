@@ -7,7 +7,7 @@ R=Path(__file__).resolve().parents[1];W=R/'z_mems/target/native-server';Q=R/'z_m
 try:
  req=urllib.request.Request('https://fill.papermc.io/v3/projects/paper/versions/1.21.11/builds/latest',headers={'User-Agent':'Z_Mems acceptance QA'});meta=json.load(urllib.request.urlopen(req,timeout=45));record=meta['downloads']['server:default']
  req=urllib.request.Request(record['url'],headers={'User-Agent':'Z_Mems acceptance QA'});(W/'paper.jar').write_bytes(urllib.request.urlopen(req,timeout=120).read());sha=hashlib.sha256((W/'paper.jar').read_bytes()).hexdigest();assert sha==record['checksums']['sha256']
- jar=R/'z_mems/target/Z_Mems-1.0.0.jar';deps=[jar]+list((Path.home()/'.m2/repository').rglob('*.jar'));classes=W/'classes';classes.mkdir(exist_ok=True)
+ jar=R/'z_mems/target/Z_Mems-1.1.0.jar';deps=[jar]+list((Path.home()/'.m2/repository').rglob('*.jar'));classes=W/'classes';classes.mkdir(exist_ok=True)
  with (Q/'native-compile.log').open('w') as log:r=subprocess.run(['javac','-proc:none','--release','21','-cp',os.pathsep.join(map(str,deps)),'-d',str(classes),str(R/'z_mems/src/smoke/java/dev/zmems/qa/NativeSmoke.java')],stdout=log,stderr=subprocess.STDOUT)
  assert r.returncode==0,'QA compilation failed'
  plugins=W/'plugins';plugins.mkdir(exist_ok=True)
