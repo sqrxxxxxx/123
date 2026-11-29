@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Temporary Fabric+Cardboard startup probe; no user worlds or server settings are touched."""
 from pathlib import Path
-import urllib.request,subprocess,threading,queue,time,json,os,shutil
+import urllib.request,urllib.parse,subprocess,threading,queue,time,json,os,shutil
 root=Path.cwd();tmp=Path('/tmp/zmems-hybrid-isolated');tmp.mkdir(exist_ok=True)
 q=root/'z_mems/hybrid-check';q.mkdir(parents=True,exist_ok=True)
 urls={
@@ -12,6 +12,16 @@ urls={
 report={'environment':'isolated disposable world','server':'Fabric 1.21.11 / Cardboard 1.21.11-18','shooting_star_mod_tested':False,'minecraft_client_tested':False,'status':'FAIL'}
 lines=[]
 try:
+ query=urllib.parse.urlencode({'query':'icommon','limit':20})
+ req=urllib.request.Request('https://api.modrinth.com/v2/search?'+query,headers={'User-Agent':'ZMemServerCompatibilityResearch/1.0'})
+ hits=json.load(urllib.request.urlopen(req,timeout=60))['hits'];report['icommon_candidates']=[{'slug':x['slug'],'title':x['title']} for x in hits]
+ project=next((x for x in hits if x['slug']=='icommon'),None)
+ if not project:raise RuntimeError('No exact icommon project found')
+ params=urllib.parse.urlencode({'game_versions':json.dumps(['1.21.11']),'loaders':json.dumps(['fabric'])})
+ req=urllib.request.Request('https://api.modrinth.com/v2/project/'+project['project_id']+'/version?'+params,headers={'User-Agent':'ZMemServerCompatibilityResearch/1.0'})
+ versions=json.load(urllib.request.urlopen(req,timeout=60));report['icommon_versions']=[x['version_number'] for x in versions[:5]]
+ if not versions:raise RuntimeError('No icommon for 1.21.11')
+ urls['mods/icommon.jar']=next(f['url'] for f in versions[0]['files'] if f['primary'])
  for rel,url in urls.items():
   target=tmp/rel;target.parent.mkdir(parents=True,exist_ok=True)
   req=urllib.request.Request(url,headers={'User-Agent':'ZMemServerCompatibilityResearch/1.0'})
