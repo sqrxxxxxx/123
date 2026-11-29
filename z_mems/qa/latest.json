@@ -1,10 +1,12 @@
 {
   "status": "PASS",
-  "source_commit": "daab26fa71636bb613753af8f24462b56e453b76",
+  "source_commit": "3c536a3982cddf881cf59225fdb1ed4c56e7ed66",
   "server_build": 132,
   "server_sha256": "5ffef465eeeb5f2a3c23a24419d97c51afd7dbb4923ff42df9a3f58bba1ccfba",
   "phases": [
     {
+      "status": "PASS",
+      "failure": "",
       "checks": {
         "zmems_enabled": "PASS",
         "ztest_enabled": "PASS",
@@ -57,18 +59,36 @@
         "scene_fruit_festival": "PASS",
         "world_preserved_fruit_festival": "PASS",
         "cleanup_fruit_festival": "PASS",
-        "all_13_scenes": "PASS",
+        "scene_stellar_railgun": "PASS",
+        "world_preserved_stellar_railgun": "PASS",
+        "cleanup_stellar_railgun": "PASS",
+        "scene_stellar_gungnir": "PASS",
+        "world_preserved_stellar_gungnir": "PASS",
+        "cleanup_stellar_gungnir": "PASS",
+        "scene_stellar_seven": "PASS",
+        "world_preserved_stellar_seven": "PASS",
+        "cleanup_stellar_seven": "PASS",
+        "scene_stellar_tesseract": "PASS",
+        "world_preserved_stellar_tesseract": "PASS",
+        "cleanup_stellar_tesseract": "PASS",
+        "scene_stellar_gravitia": "PASS",
+        "world_preserved_stellar_gravitia": "PASS",
+        "cleanup_stellar_gravitia": "PASS",
+        "all_18_scenes": "PASS",
+        "stellar_remote_given": "PASS",
+        "stellar_remote_cycle": "PASS",
+        "stellar_remote_cast": "PASS",
+        "stellar_remote_cleanup": "PASS",
         "orbital_item_given": "PASS",
         "cancelled_item_respected": "PASS",
         "scene_token_used": "PASS",
         "orbital_countdown_and_impact": "PASS"
       },
-      "failure": "",
-      "status": "PASS",
       "phase": 1
     },
     {
-      "failure": "",
+      "status": "PASS",
+      "phase": 2,
       "checks": {
         "zmems_enabled": "PASS",
         "ztest_enabled": "PASS",
@@ -81,8 +101,7 @@
         "second_orb_returned": "PASS",
         "orb_models_removed": "PASS"
       },
-      "phase": 2,
-      "status": "PASS"
+      "failure": ""
     }
   ],
   "visual_client": false
