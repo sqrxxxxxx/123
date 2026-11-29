@@ -49,9 +49,9 @@ try:
   try:process.wait(timeout=50)
   except subprocess.TimeoutExpired:process.kill();process.wait()
  text=''.join(lines);report['server_ready']=ready;report['exit_code']=process.returncode
- report['enabled_plugins']={name:any(('Enabling '+name in l or 'Enabled '+name in l) for l in lines) for name in ['Z_Mems','Z_Test','Z_Lor','Z_Verity']}
+ report['enabled_plugins']={name:any(('Enabling '+name in l or 'Enabled '+name in l) for l in lines) and not any(('Disabling '+name in l or ('[ERROR]' in l and name in l)) for l in lines) for name in ['Z_Mems','Z_Test','Z_Lor','Z_Verity']}
  report['important_log_lines']=[l.strip() for l in lines if any(w in l.lower() for w in ['error','exception','failed','enabling z_','enabled z_','plugins (','done ('])][-60:]
- report['status']='PASS' if ready and all(report['enabled_plugins'].values()) else 'FAIL'
+ report['status']='PASS' if ready and all(report['enabled_plugins'].values()) and not any('[ERROR]' in l for l in lines) else 'FAIL'
 except Exception as exc: report['error']=repr(exc)
 (q/'cardboard-probe.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 (q/'cardboard-server.log').write_text(''.join(lines))
