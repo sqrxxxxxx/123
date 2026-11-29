@@ -29,7 +29,9 @@ jobs:
               query=urllib.parse.urlencode({'game_versions':json.dumps(['1.21.11']),'loaders':json.dumps(['fabric'])})
               result=get('https://api.modrinth.com/v2/project/'+slug+'/version?'+query)
               report[slug+'_versions']=[{'name':x['name'],'version_number':x['version_number'],'date_published':x['date_published'],'files':[{'filename':f['filename'],'url':f['url'],'primary':f['primary']} for f in x['files']]} for x in result[:8]] if isinstance(result,list) else result
-          report['fabric_loader']=get('https://meta.fabricmc.net/v2/versions/loader/1.21.11')[:3]
+          loader=get('https://meta.fabricmc.net/v2/versions/loader/1.21.11')
+          report['fabric_loader']=loader[:3] if isinstance(loader,list) else loader
+          Path('z_mems/hybrid-check').mkdir(parents=True,exist_ok=True)
           Path('z_mems/hybrid-check/search.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
           print(json.dumps(report,ensure_ascii=False,indent=2))
           PY
