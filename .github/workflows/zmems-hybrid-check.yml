@@ -2,7 +2,7 @@ name: Z_Mems hybrid compatibility research
 on:
   push:
     branches: ['research/zmems-hybrid-check']
-    paths: ['.github/workflows/zmems-hybrid-check.yml']
+    paths: ['.github/workflows/zmems-hybrid-check.yml','tools/zmems_hybrid_probe.py']
 permissions:
   contents: write
 jobs:
@@ -11,6 +11,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Check published Fabric options
         run: |
           python3 - <<'PY'
@@ -43,6 +47,8 @@ jobs:
           Path('z_mems/hybrid-check/search.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
           print(json.dumps(report,ensure_ascii=False,indent=2))
           PY
+      - name: Probe Fabric and Cardboard with existing plugins
+        run: python3 tools/zmems_hybrid_probe.py
       - name: Preserve findings
         if: always()
         run: |
