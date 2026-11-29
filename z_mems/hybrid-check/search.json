@@ -852,7 +852,7 @@
     }
   ],
   "curseforge_the-shooting-star-demo": {
-    "page_bytes": 268446,
+    "page_bytes": 268451,
     "file_paths": [
       "/minecraft/mc-mods/the-shooting-star-demo/files/9047380",
       "/minecraft/mc-mods/the-shooting-star-demo/files/9857903",
@@ -866,7 +866,7 @@
     "error": "HTTP Error 404: Not Found"
   },
   "curseforge_rimulib": {
-    "page_bytes": 262637,
+    "page_bytes": 262620,
     "file_paths": [
       "/minecraft/mc-mods/rimulib/files/9857943",
       "/minecraft/mc-mods/rimulib/files/9857965",
