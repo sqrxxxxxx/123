@@ -1,0 +1,21 @@
+{
+  "environment": "isolated disposable world",
+  "server": "Fabric 1.21.11 / Cardboard 1.21.11-18",
+  "shooting_star_mod_tested": false,
+  "minecraft_client_tested": false,
+  "status": "FAIL",
+  "server_ready": false,
+  "exit_code": 1,
+  "enabled_plugins": {
+    "Z_Mems": false,
+    "Z_Test": false,
+    "Z_Lor": false,
+    "Z_Verity": false
+  },
+  "important_log_lines": [
+    "[09:22:28] [main/WARN]: Mod resolution failed",
+    "[09:22:28] [main/ERROR]: Incompatible mods found!",
+    "net.fabricmc.loader.impl.FormattedException: Some of your mods are incompatible with the game or each other!",
+    "at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:51)"
+  ]
+}
