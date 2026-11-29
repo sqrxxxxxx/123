@@ -850,5 +850,14 @@
         }
       }
     }
-  ]
+  ],
+  "curseforge_the-shooting-star-demo": {
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "curseforge_the-shooting-star": {
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "curseforge_rimulib": {
+    "error": "HTTP Error 403: Forbidden"
+  }
 }
