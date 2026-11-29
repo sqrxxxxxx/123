@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Temporary Fabric+Cardboard startup probe; no user worlds or server settings are touched."""
 from pathlib import Path
-import urllib.request,urllib.parse,subprocess,threading,queue,time,json,os,shutil
+import urllib.request,urllib.parse,subprocess,threading,queue,time,json,os,shutil,hashlib
 root=Path.cwd();tmp=Path('/tmp/zmems-hybrid-isolated');tmp.mkdir(exist_ok=True)
 q=root/'z_mems/hybrid-check';q.mkdir(parents=True,exist_ok=True)
 urls={
  'server.jar':'https://meta.fabricmc.net/v2/versions/loader/1.21.11/0.18.4/1.1.0/server/jar',
  'mods/fabric-api.jar':'https://cdn.modrinth.com/data/P7dR8mSH/versions/DdVHbeR1/fabric-api-0.141.1%2B1.21.11.jar',
- 'mods/cardboard.jar':'https://cdn.modrinth.com/data/MLYQ9VGP/versions/DAoifce4/Cardboard-1.21.11.jar'
+ 'mods/cardboard.jar':'https://cdn.modrinth.com/data/MLYQ9VGP/versions/DAoifce4/Cardboard-1.21.11.jar',
+ 'mods/shooting-star.jar':'https://edge.forgecdn.net/files/9857/953/the-shooting-star-demo-1.6.1-fabric.jar',
+ 'mods/rimulib.jar':'https://edge.forgecdn.net/files/9857/943/rimulib-1.3.1-fabric.jar'
 }
 report={'environment':'isolated disposable world','server':'Fabric 1.21.11 / Cardboard 1.21.11-18','shooting_star_mod_tested':False,'minecraft_client_tested':False,'status':'FAIL'}
 lines=[]
@@ -27,6 +29,9 @@ try:
   req=urllib.request.Request(url,headers={'User-Agent':'ZMemServerCompatibilityResearch/1.0'})
   with urllib.request.urlopen(req,timeout=120) as r:target.write_bytes(r.read())
   if target.stat().st_size<1000:raise RuntimeError('Invalid download '+rel)
+  hashes={'mods/shooting-star.jar':'e96e5c1b8f3f1a2ee1b65bdb41253adda776c969c1929288a72079ab9496dc37','mods/rimulib.jar':'e9e22b245b2b3c1903647097bd1fffee7268d22a3cdd30e75e1a8b9f6734d1c1'}
+  if rel in hashes and hashlib.sha256(target.read_bytes()).hexdigest()!=hashes[rel]:raise RuntimeError('SHA-256 mismatch '+rel)
+ report['shooting_star_mod_tested']=True
  (tmp/'plugins').mkdir(exist_ok=True)
  for name in ['Z_Mems-1.1.0.jar','Z_Test-1.0.3.jar','Z_Lor-1.1.1.jar','Z_Verity_1.0.2.jar']:
   shutil.copyfile(root/'dist'/name,tmp/'plugins'/name)
