@@ -1,7 +1,7 @@
 {
   "environment": "isolated disposable world",
   "server": "Fabric 1.21.11 / Cardboard 1.21.11-18",
-  "shooting_star_mod_tested": false,
+  "shooting_star_mod_tested": true,
   "minecraft_client_tested": false,
   "status": "FAIL",
   "icommon_candidates": [
@@ -25,16 +25,16 @@
     "Z_Verity": false
   },
   "important_log_lines": [
-    "[09:27:12] [Server thread/INFO]: [Z_Mems] Enabling Z_Mems v1.1.0",
-    "[09:27:12] [Server thread/ERROR]: [Z_Mems] Plugin Z_Mems v1.1.0 has failed to register events for class dev.zmems.MemsPlugin because net/kyori/adventure/text/logger/slf4j/ComponentLogger does not exist.",
-    "[09:27:12] [Server thread/INFO]: [Z_Test] Enabling Z_Test v1.0.3",
-    "[09:27:12] [Server thread/ERROR]: [Z_Test] Z_Test не запущен: Не удалось создать мир Чистилища",
-    "[09:27:12] [Server thread/INFO]: [STDERR]: java.io.IOException: Не удалось создать мир Чистилища",
-    "[09:27:12] [Server thread/INFO]: [Z_Lor] Enabling Z_Lor v1.1.1",
-    "[09:27:13] [Server thread/ERROR]: Z_Lor не запущен; данные не сброшены",
-    "[09:27:13] [Server thread/INFO]: [Z_Verity] Enabling Z_Verity v1.0.2",
-    "[09:27:13] [Server thread/ERROR]: [Z_Verity] Plugin Z_Verity v1.0.2 has failed to register events for class dev.zverity.ZVerityPlugin because net/kyori/adventure/text/logger/slf4j/ComponentLogger does not exist.",
-    "[09:27:13] [Server thread/INFO]: Done (4.913s)! For help, type \"help\"",
-    "[09:27:13] [Server thread/INFO]: Plugins (4): §aZ_Mems§f, §cZ_Test§f, §cZ_Lor§f, §aZ_Verity"
+    "[09:30:04] [Server thread/INFO]: [Z_Mems] Enabling Z_Mems v1.1.0",
+    "[09:30:04] [Server thread/ERROR]: [Z_Mems] Plugin Z_Mems v1.1.0 has failed to register events for class dev.zmems.MemsPlugin because net/kyori/adventure/text/logger/slf4j/ComponentLogger does not exist.",
+    "[09:30:04] [Server thread/INFO]: [Z_Test] Enabling Z_Test v1.0.3",
+    "[09:30:04] [Server thread/ERROR]: [Z_Test] Z_Test не запущен: Не удалось создать мир Чистилища",
+    "[09:30:04] [Server thread/INFO]: [STDERR]: java.io.IOException: Не удалось создать мир Чистилища",
+    "[09:30:04] [Server thread/INFO]: [Z_Lor] Enabling Z_Lor v1.1.1",
+    "[09:30:05] [Server thread/ERROR]: Z_Lor не запущен; данные не сброшены",
+    "[09:30:05] [Server thread/INFO]: [Z_Verity] Enabling Z_Verity v1.0.2",
+    "[09:30:05] [Server thread/ERROR]: [Z_Verity] Plugin Z_Verity v1.0.2 has failed to register events for class dev.zverity.ZVerityPlugin because net/kyori/adventure/text/logger/slf4j/ComponentLogger does not exist.",
+    "[09:30:05] [Server thread/INFO]: Done (4.392s)! For help, type \"help\"",
+    "[09:30:05] [Server thread/INFO]: Plugins (4): §aZ_Mems§f, §cZ_Test§f, §cZ_Lor§f, §aZ_Verity"
   ]
 }
