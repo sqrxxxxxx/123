@@ -1,0 +1,44 @@
+name: Z_Mems hybrid compatibility research
+on:
+  push:
+    branches: ['research/zmems-hybrid-check']
+    paths: ['.github/workflows/zmems-hybrid-check.yml']
+permissions:
+  contents: write
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check published Fabric options
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request,urllib.parse
+          from pathlib import Path
+          def get(url):
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'ZMemServerCompatibilityResearch/1.0 (Minecraft server compatibility test)'})
+                  return json.load(urllib.request.urlopen(req,timeout=45))
+              except Exception as exc: return {'error':str(exc)}
+          report={}
+          for term in ['the shooting star','cardboard','fabric api']:
+              result=get('https://api.modrinth.com/v2/search?'+urllib.parse.urlencode({'query':term,'limit':30}))
+              report[term]=[{'slug':x['slug'],'title':x['title'],'project_id':x['project_id'],'description':x['description']} for x in result.get('hits',[])] if 'hits' in result else result
+          for slug in ['the-shooting-star','cardboard','fabric-api']:
+              query=urllib.parse.urlencode({'game_versions':json.dumps(['1.21.11']),'loaders':json.dumps(['fabric'])})
+              result=get('https://api.modrinth.com/v2/project/'+slug+'/version?'+query)
+              report[slug+'_versions']=[{'name':x['name'],'version_number':x['version_number'],'date_published':x['date_published'],'files':[{'filename':f['filename'],'url':f['url'],'primary':f['primary']} for f in x['files']]} for x in result[:8]] if isinstance(result,list) else result
+          report['fabric_loader']=get('https://meta.fabricmc.net/v2/versions/loader/1.21.11')[:3]
+          Path('z_mems/hybrid-check/search.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - name: Preserve findings
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f z_mems/hybrid-check/
+          git diff --cached --quiet && exit 0
+          git commit -m 'Record compatibility research [skip ci]'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
