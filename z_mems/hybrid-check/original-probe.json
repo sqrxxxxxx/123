@@ -1,0 +1,97 @@
+{
+  "original_mod_tested": true,
+  "client_tested": false,
+  "cardboard_tested": false,
+  "status": "PASS",
+  "widget_fields": [
+    "id",
+    "title",
+    "summary",
+    "description",
+    "game",
+    "type",
+    "urls",
+    "thumbnail",
+    "created_at",
+    "downloads",
+    "license",
+    "donate",
+    "categories",
+    "members",
+    "links",
+    "files",
+    "versions",
+    "download"
+  ],
+  "rimulib_matches": [
+    {
+      "id": 9857943,
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rimulib/files/9857943",
+      "display": "1.3.1 [Fabric]",
+      "name": "rimulib-1.3.1-fabric.jar",
+      "type": "release",
+      "version": "1.20.1",
+      "filesize": 3689130,
+      "versions": [
+        "Client",
+        "Fabric",
+        "1.20.1",
+        "1.21.1",
+        "Server",
+        "1.21.11",
+        "26.3"
+      ],
+      "downloads": 0,
+      "uploaded_at": "2026-11-27T23:14:45.757Z"
+    },
+    {
+      "id": 9857943,
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rimulib/files/9857943",
+      "display": "1.3.1 [Fabric]",
+      "name": "rimulib-1.3.1-fabric.jar",
+      "type": "release",
+      "version": "1.20.1",
+      "filesize": 3689130,
+      "versions": [
+        "Client",
+        "Fabric",
+        "1.20.1",
+        "1.21.1",
+        "Server",
+        "1.21.11",
+        "26.3"
+      ],
+      "downloads": 0,
+      "uploaded_at": "2026-11-27T23:14:45.757Z"
+    },
+    {
+      "id": 9857943,
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rimulib/files/9857943",
+      "display": "1.3.1 [Fabric]",
+      "name": "rimulib-1.3.1-fabric.jar",
+      "type": "release",
+      "version": "1.20.1",
+      "filesize": 3689130,
+      "versions": [
+        "Client",
+        "Fabric",
+        "1.20.1",
+        "1.21.1",
+        "Server",
+        "1.21.11",
+        "26.3"
+      ],
+      "downloads": 0,
+      "uploaded_at": "2026-11-27T23:14:45.757Z"
+    }
+  ],
+  "server_ready": true,
+  "exit_code": 0,
+  "important_log_lines": [
+    "- shooting_star_demo_multi 1.6.1-demo",
+    "\\-- shooting_star_demo 1.6.1-demo+mc1.21.11",
+    "[09:28:46] [Server thread/INFO]: Done (3.837s)! For help, type \"help\"",
+    "[09:28:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/shooting_star_demo:black",
+    "[09:28:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/shooting_star_demo:gravitia_stage"
+  ]
+}
